@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yourdomain.github.io/ai-watermark-remover/sitemap.xml

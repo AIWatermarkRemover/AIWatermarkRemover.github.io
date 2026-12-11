@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>AI Watermark Remover - Free Online Image & Logo Remover Tool</title>
+    <meta name="title" content="AI Watermark Remover - Free Online Image & Logo Remover Tool">
+    <meta name="description" content="AI Watermark Remover lets you remove watermarks, logos, text, and Gemini corner marks from photos online for free. Fast, private, browser-based image cleaner.">
+    <meta name="keywords" content="AI Watermark Remover, remove watermark from photo, free watermark remover online, Gemini watermark remover, erase logo from image, clean image online">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="AI Watermark Remover">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="canonical" href="https://yourdomain.github.io/ai-watermark-remover/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourdomain.github.io/ai-watermark-remover/">
+    <meta property="og:title" content="AI Watermark Remover - Free Online Image & Logo Remover">
+    <meta property="og:description" content="Remove watermarks, text, and unwanted objects from images directly in your browser. Private client-side processing with instant PNG download.">
+    <meta property="og:site_name" content="AI Watermark Remover">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://yourdomain.github.io/ai-watermark-remover/">
+    <meta name="twitter:title" content="AI Watermark Remover - Free Online Image & Logo Remover">
+    <meta name="twitter:description" content="Remove watermarks, text, and unwanted objects from images directly in your browser. Free & private.">
+
+    <!-- Inline SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+
+    <!-- Structured Data (JSON-LD Schema.org) for Rich Search Results -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "AI Watermark Remover",
+      "description": "Free browser-based AI Watermark Remover tool to clean watermarks, logos, and corner marks from JPG, PNG, and WebP images privately.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires HTML5 Canvas support",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Manual brush watermark selection",
+        "1-click corner watermark removal",
+        "Client-side private image processing",
+        "High-quality PNG download"
+      ]
+    }
+    </script>
+
+    <!-- FAQ Schema for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is AI Watermark Remover free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, AI Watermark Remover is completely free to use with no signup or subscription required."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my uploaded photos stored on any server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All image processing runs locally inside your web browser using HTML5 Canvas, keeping your photos completely private."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Primary Navigation">
+            <a href="#" class="brand-logo" aria-label="AI Watermark Remover Home">
+                <span class="logo-icon" aria-hidden="true">✨</span>
+                <span class="brand-text">AI Watermark Remover</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#tool-section">Remover Tool</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero & Tool Section -->
+        <section id="tool-section" class="hero-section container">
+            <div class="hero-header">
+                <h1>AI Watermark Remover</h1>
+                <p class="hero-subtitle">Remove watermarks, logos, text, and corner stamps from your photos in seconds — free, fast, and processed privately in your browser.</p>
+            </div>
+
+            <!-- Upload Box -->
+            <div class="upload-area" id="uploadArea" role="button" tabindex="0" aria-label="Upload an image to remove watermark">
+                <div class="upload-icon" aria-hidden="true">🖼️</div>
+                <h2>Upload Your Image</h2>
+                <p class="subtitle">Drag &amp; drop an image here, or tap to browse (JPG, PNG, WebP)</p>
+                <button type="button" class="btn btn-primary btn-lg" id="selectFileBtn">Select Image</button>
+                <input type="file" id="fileInput" accept="image/png, image/jpeg, image/webp" hidden>
+            </div>
+
+            <!-- Editor Section -->
+            <div class="editor-container" id="editorContainer" aria-live="polite">
+                <p class="instructions">💡 Paint over the watermark with the brush and tap <b>Remove Watermark</b>, or try <b>Auto Corner</b> for bottom-right logos.</p>
+                
+                <div class="toolbar" role="toolbar" aria-label="Watermark Editor Controls">
+                    <div class="brush-control">
+                        <label for="brushSize">Brush:</label>
+                        <input type="range" id="brushSize" min="5" max="75" value="24" aria-label="Brush size">
+                        <span id="brushVal">24px</span>
+                    </div>
+
+                    <div class="toolbar-buttons">
+                        <button type="button" class="btn btn-primary" id="removeBtn">🪄 Remove Watermark</button>
+                        <button type="button" class="btn btn-accent" id="autoCornerBtn" title="Auto-select and clean bottom-right corner watermark">⚡ Auto Corner</button>
+                        <button type="button" class="btn btn-secondary" id="undoBtn">↩️ Reset</button>
+                        <button type="button" class="btn btn-success" id="downloadBtn">⬇️ Download PNG</button>
+                        <button type="button" class="btn btn-secondary" id="newBtn">➕ New Image</button>
+                    </div>
+                </div>
+
+                <div class="canvas-wrapper">
+                    <canvas id="imageCanvas" aria-label="Interactive image editing canvas"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section (SEO Content) -->
+        <section id="how-it-works" class="info-section container">
+            <h2>How to Remove Watermarks Online</h2>
+            <div class="grid-3">
+                <article class="info-card">
+                    <div class="step-badge">1</div>
+                    <h3>Upload Photo</h3>
+                    <p>Select or drag and drop any JPG, PNG, or WebP image directly from your mobile phone, tablet, or computer.</p>
+                </article>
+                <article class="info-card">
+                    <div class="step-badge">2</div>
+                    <h3>Highlight Watermark</h3>
+                    <p>Use the adjustable brush to paint over unwanted logos or text, or use the 1-click Auto Corner option.</p>
+                </article>
+                <article class="info-card">
+                    <div class="step-badge">3</div>
+                    <h3>Clean &amp; Download</h3>
+                    <p>Click Remove Watermark to blend surrounding pixels smoothly, then download your clean PNG image instantly.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Features Section (SEO Content) -->
+        <section id="features" class="info-section container">
+            <h2>Why Use AI Watermark Remover?</h2>
+            <div class="grid-2">
+                <article class="feature-item">
+                    <h3>🔒 Private Browser Processing</h3>
+                    <p>Your images stay on your device. All pixel reconstruction happens locally in your browser without uploading files to external servers.</p>
+                </article>
+                <article class="feature-item">
+                    <h3>📱 Works on Mobile, Tablet &amp; Desktop</h3>
+                    <p>Touch-optimized canvas controls let you highlight and erase watermarks effortlessly with your finger or mouse on any screen size.</p>
+                </article>
+                <article class="feature-item">
+                    <h3>⚡ Instant Corner Stamp Cleaner</h3>
+                    <p>Built-in Auto Corner detection targets common bottom-right AI watermarks and cleans them in a single tap.</p>
+                </article>
+                <article class="feature-item">
+                    <h3>🖼️ Lossless PNG Export</h3>
+                    <p>Save your edited images in crisp, full-resolution PNG format without adding new watermarks or quality compression.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- FAQ Section (SEO Content) -->
+        <section id="faq" class="info-section container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <details class="faq-item" open>
+                    <summary>Is AI Watermark Remover free to use?</summary>
+                    <p>Yes, AI Watermark Remover is free to use on any browser without creating an account or installing software.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Does this tool work on mobile phones?</summary>
+                    <p>Yes, the interface and drawing canvas are fully responsive and support touch gestures on Android, iPhone, and iPad devices.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What image formats are supported?</summary>
+                    <p>You can upload standard JPG/JPEG, PNG, and WebP images and export the cleaned result as a high-quality PNG file.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 <strong>AI Watermark Remover</strong>. All rights reserved. Client-side browser image tool.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
